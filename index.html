@@ -30,19 +30,6 @@ const P=[{"n":"Computer, Linux, Git","m":0,"w":4,"t":[["Hardware እና OS","CPU
 const W=P.flatMap((p,i)=>[...Array(p.w)].map((_,j)=>({t:p.t[j*p.t.length/p.w|0][0],i}))),N=W.length*7;
 const NT="ማቴዎስ:28,ማርቆስ:16,ሉቃስ:24,ዮሐንስ:21,ሐዋርያት ሥራ:28,ሮሜ:16,1 ቆሮንቶስ:16,2 ቆሮንቶስ:13,ገላትያ:6,ኤፌሶን:6,ፊልጵስዩስ:4,ቆላስይስ:4,1 ተሰሎንቄ:5,2 ተሰሎንቄ:3,1 ጢሞቴዎስ:6,2 ጢሞቴዎስ:4,ቲቶ:3,ፊልሞና:1,ዕብራውያን:13,ያዕቆብ:5,1 ጴጥሮስ:5,2 ጴጥሮስ:3,1 ዮሐንስ:5,2 ዮሐንስ:1,3 ዮሐንስ:1,ይሁዳ:1,ራእይ:22".split(",").map(x=>x.split(":"));
 function read(d){let c=d%260;for(const[b,n]of NT){if(c<+n)return b+" "+(c+1);c-=n}}
-const B=[
-"CPU መመሪያ ያስፈጽማል፤ RAM ጊዜያዊ፣ SSD ቋሚ ማከማቻ ነው።|OS (Linux, Windows) hardware እና app ያገናኛል።|pwd ቦታ፣ ls ዝርዝር፣ cp ኮፒ፣ mv ማዛወር፣ rm ማጥፋት (ተጠንቀቅ)።|Git የለውጥ ታሪክ ይይዛል፤ GitHub online ያስቀምጣል።|git clone, status, add, commit, push, pull",
-"Variable ዋጋ ይይዛል፦ x = 5|Data types: int, float, str, bool|if ይወስናል፤ for እና while ይደግማሉ።|Function: def add(a,b): return a+b|list [1,2]፣ dict {'a':1}፣ tuple (1,2)|Error message ከታች ጀምረህ አንብብ።",
-"Algorithm ችግር የመፍቻ ደረጃዎች ነው።|O(1) ቋሚ፣ O(n) ቀጥተኛ፣ O(n²) ዘገምተኛ|Array በindex ፈጣን ነው።|Linked list ኤለመንቶችን በpointer ያገናኛል።|Recursion ራሱን የሚጠራ function ነው፤ ማቆሚያ ያስፈልገዋል።",
-"Table ረድፍ (row) እና አምድ (column) አለው።|Primary key ረድፍን ይለያል፤ foreign key table ያገናኛል።|CRUD: INSERT, SELECT, UPDATE, DELETE|UPDATE እና DELETE ላይ WHERE አትርሳ።|SELECT name FROM students WHERE score > 50;|Backup ካልተሞከረ አትተማመንበት።",
-"Browser request ይልካል፤ server response ይመልሳል።|HTML መዋቅር፣ CSS ውበት፣ JavaScript ተግባር|Frontend ተጠቃሚ የሚያየው፣ backend ከኋላ የሚሠራው|HTTP status: 200 ተሳካ፣ 404 አልተገኘም፣ 500 server ስህተት|Responsive ገጽ በስልክም በኮምፒውተርም ይስማማል።",
-"Native app ለአንድ OS፣ cross-platform ለብዙ OS|Flutter በDart ይጻፋል።|StatelessWidget አይቀየርም፤ StatefulWidget ይቀየራል።|setState() UI ያድሳል።|APK መጫኛ፣ AAB ለPlay Store",
-"Network ኮምፒውተሮች ዳታ የሚለዋወጡበት ነው።|IP አድራሻ፣ MAC የመሣሪያ መለያ፣ port የአገልግሎት በር|LAN አነስተኛ አካባቢ፣ WAN ሰፊ|Router network ያገናኛል፤ switch በLAN ውስጥ ያሰራጫል።|HTTPS ዳታን በTLS ይመሰጥራል።",
-"Threat አደጋ፣ vulnerability ክፍተት፣ risk የመከሰት ጉዳት|Malware: virus, worm, ransomware|Phishing ሰውን በማታለል መረጃ መስረቅ ነው።|ጠንካራ የተለያየ password እና 2FA ተጠቀም።|Update አድርግ፤ backup ያዝ።|Authentication ማንነት፣ authorization ፈቃድ",
-"Mean አማካይ፣ median መካከለኛ፣ mode ተደጋጋሚ|Standard deviation ስርጭትን ይለካል።|Probability ከ0 እስከ 1 ነው።|Vector የቁጥር ዝርዝር፣ matrix የቁጥር ሰንጠረዥ|Derivative የለውጥ ፍጥነት ነው።",
-"ML ከዳታ pattern ይማራል።|Features ግብዓት፣ label የሚተነበየው መልስ|Supervised label አለው፤ unsupervised የለውም።|ሂደት: ዳታ → ማጽዳት → ማሰልጠን → መገምገም|ዳታ train እና test ተብሎ ይከፈላል።",
-"Neuron: ግብዓት × weight + bias → activation|Deep learning ብዙ layer ያለው network ነው።|Epoch ዳታውን አንድ ጊዜ ሙሉ ማየት ነው።|LLM ቀጣይ token በመተንበይ ጽሑፍ ያመነጫል።|Hallucination የተሳሳተ ግን አሳማኝ መልስ ነው፤ አረጋግጥ።",
-"Deployment ፕሮጀክትን ለተጠቃሚ ማድረስ ነው።|API ፕሮግራሞች የሚነጋገሩበት መንገድ|Container app እና የሚያስፈልገውን አብሮ ያሽጋል።|README: ዓላማ፣ አጫጫን፣ አጠቃቀም|CV አጭር ይሁን፤ ፕሮጀክት link አስገባ።"];
 let S={done:{},note:{},best:{},chk:{}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem("air")))}catch(e){}
 const save=()=>{try{localStorage.setItem("air",JSON.stringify(S))}catch(e){}};
@@ -67,7 +54,7 @@ return `<h1>Home</h1><small>ቀን ${day+1}/${N}, ሳምንት ${(day/7|0)+1}: $
 <h2>የዛሬ ማስታወሻ</h2><textarea placeholder="ምን ተማርክ? ምን ከበደህ?" oninput="S.note[${day}]=this.value;save()">${esc(S.note[day])}</textarea>
 <h2>${n} ቀን ተጠናቋል (${Math.round(n*100/N)}%)</h2>${box(`<div id="graph">${[...Array(N)].map((_,d)=>`<i class="${S.done[d]?"d":""} ${d==day?"n":""}"></i>`).join("")}</div>`)}`},
 ()=>{let s=0;return `<h1>Roadmap</h1>`+P.map((p,i)=>{const a=s;s+=p.w;return `<h2>${i+1}. ${p.n}</h2><b>${p.m?"Main course":"Supportive course"}</b><br><small>${date(a*7)} – ${date(s*7-1)}</small>`+box(p.t.map(([t],j)=>`<div class="row"><a href="#" onclick="day=${(a+Math.ceil(j*p.w/p.t.length))*7};tab=0;draw();return false">M${j+1}</a><span>${t}</span></div>`).join(""))}).join("")},
-()=>{const p=P[ph];return `<h1>Learn</h1>${pick()}<h2>መሠረታዊ ማስታወሻ</h2>${box(B[ph].split("|").map(x=>`<div class="row">${x}</div>`).join(""))}<h2>መሠረታዊ ማስታወሻ</h2><pre style="white-space:pre-wrap;background:var(--c);border:1px solid var(--l);border-radius:12px;padding:12px">${esc(B[ph])}</pre><h2>Modules (የገባህን ምልክት አድርግ)</h2>${box(p.t.map(([t,x],j)=>flag("m"+ph+"_"+j,`<b>Module ${j+1}: ${t}</b><br>${x}`)).join(""))}<h2>Practice</h2>${box(p.pr.map((x,j)=>flag("p"+ph+"_"+j,x)).join(""))}<h2>የት እንደምትማር</h2>${box(p.r.map(u=>`<div class="row"><a href="https://${u}" target="_blank" rel="noopener">${u}</a></div>`).join(""))}`},
+()=>{const p=P[ph];return `<h1>Learn</h1>${pick()}<h2>መሠረታዊ ማስታወሻ</h2><pre style="white-space:pre-wrap;background:var(--c);border:1px solid var(--l);border-radius:12px;padding:12px">${esc(B[ph])}</pre><h2>Modules (የገባህን ምልክት አድርግ)</h2>${box(p.t.map(([t,x],j)=>flag("m"+ph+"_"+j,`<b>Module ${j+1}: ${t}</b><br>${x}`)).join(""))}<h2>Practice</h2>${box(p.pr.map((x,j)=>flag("p"+ph+"_"+j,x)).join(""))}<h2>የት እንደምትማር</h2>${box(p.r.map(u=>`<div class="row"><a href="https://${u}" target="_blank" rel="noopener">${u}</a></div>`).join(""))}`},
 ()=>{const p=P[ph];return `<h1>Exam</h1>${pick()}<p class="m">ማለፊያ 75%። ምርጥ ውጤት: ${S.best[ph]??"—"}%</p>`+p.q.map((q,i)=>box(`<p>${i+1}. ${q[0]}</p>${q.slice(1).map((o,j)=>[o,j]).sort(()=>Math.random()-.5).map(([o,j])=>`<button class="opt" data-q="${i}" data-ok="${j?0:1}" onclick="sel(this)">${o}</button>`).join("")}<p></p>`)).join("")+`<button class="p" onclick="grade()">ውጤት አሳይ</button> <button onclick="draw()">እንደገና</button><h2 id="res" role="status"></h2>`},
 ()=>`<h1>Notebook</h1><textarea style="min-height:200px" placeholder="ኮድ፣ ጥያቄ፣ ሐሳብ እዚህ ጻፍ" oninput="S.note.all=this.value;save()">${esc(S.note.all)}</textarea>
 <p><button onclick="copy()">ሁሉንም ማስታወሻ ኮፒ አድርግ</button> <span id="res"></span></p><textarea id="out" hidden readonly></textarea>
@@ -101,29 +88,6 @@ views.push(()=>`<h1>Practice</h1><p class="m">JavaScript ወይም HTML እዚ�
 const all=Object.values(S.done).filter(Boolean).length;
 return `<h1>Progress</h1><p>ከ${N} ቀን ${all} ጨርሰሃል (${(all*100/N).toFixed(1)}%)</p><progress value="${all}" max="${N}" style="width:100%"></progress>`+P.map((p,i)=>{const from=a,len=p.w*7;a+=len;const d=Object.keys(S.done).filter(k=>S.done[k]&&+k>=from&&+k<a).length;return box(`<p><b>${p.n}</b><br><progress value="${d}" max="${len}" style="width:100%"></progress><br><small>ቀን ${d}/${len}, module ${count("m"+i+"_",p.t.length)}/${p.t.length}, practice ${count("p"+i+"_",p.pr.length)}/${p.pr.length}, exam ${S.best[i]??"—"}%</small></p>`)}).join("")});
 draw=function(){$("v").innerHTML=views[tab]();$("n").innerHTML=[[0,"⌂","Home"],[1,"◎","Map"],[2,"▤","Learn"],[5,"⌨","Code"],[3,"✓","Exam"],[4,"✎","Notes"],[6,"▮","Progress"]].map(([i,c,x])=>`<button class="${i==tab?"on":""}" style="font-size:11px;padding:8px 0;min-width:0" onclick="tab=${i};draw();scrollTo(0,0)">${c}<br>${x}</button>`).join("")};
-[
-"Folder የሚፈጥር?;mkdir;rmdir;touch|Remote ወደ local የሚያመጣ?;git pull;git push;git add|ፈቃድ የሚቀይር?;chmod;grep;cat|ጽሑፍ የሚፈልግ?;grep;mv;pwd|Branch የሚያዋህድ?;git merge;git init;git log|ጊዜያዊ memory?;RAM;SSD;CPU|Repo ኮፒ የሚያወርድ?;git clone;git commit;git status|ፋይል የሚያጠፋ?;rm;cp;ls",
-"2**3 ?;8;6;9|7 // 2 ?;3;3.5;4|የማይቀየር collection?;tuple;list;dict|range(3) የሚሰጠው?;0,1,2;1,2,3;0,1,2,3|Function ውጤት የሚመልስ?;return;print;break|Dict ዋጋ የሚገኝበት?;key;loop;type|Exception የሚይዝ?;try/except;if/else;for/in|Class የተፈጠረ ምሳሌ?;object;module;method",
-"Array በindex ማንበብ?;O(1);O(n);O(log n)|FIFO?;Queue;Stack;Heap|BFS የሚጠቀመው?;Queue;Stack;Array sort|Merge sort?;O(n log n);O(n);O(1)|Nested loop በn ላይ?;O(n²);O(n);O(log n)|Recursion የግድ የሚያስፈልገው?;Base case;Class;Queue|Root ያለው መዋቅር?;Tree;Queue;Array|Binary search ቅድመ ሁኔታ?;Sorted data;Unique data;Linked list",
-"ረድፍ የሚለይ?;Primary key;Index hint;View|ከሁለቱም የሚዛመዱትን ብቻ?;INNER JOIN;LEFT JOIN;FULL JOIN|ረድፍ የሚቆጥር?;COUNT;SUM;AVG|Index ዋና ጥቅም?;ንባብ ማፍጠን;ዳታ መመስጠር;Backup|ለውጥ የሚሰርዝ?;ROLLBACK;COMMIT;GRANT|ዳታን በብዙ server መከፋፈል?;Sharding;Indexing;Normalization|Query plan የሚያሳይ?;EXPLAIN;DESCRIBE USER;ALTER|Normalization አላማ?;ድግግሞሽ መቀነስ;ፋይል ማሳደግ;Index ማጥፋት",
-"Link tag?;<a>;<p>;<img>|CSS class መምረጫ?;.name;#name;name()|Not found status?;404;200;500|=== የሚያነጻጽረው?;value እና type;value ብቻ;type ብቻ|React ውስጥ የሚቀየር ዳታ?;state;tag;selector|ዳታ የሚያጠፋ method?;DELETE;GET;HEAD|Password ማስቀመጫ?;Hash;Plain text;Cookie|Responsive የሚያደርግ?;media query;alt text;title",
-"Flutter UI ማደሻ?;setState();print();main()|አግድም አቀማመጥ?;Row;Column;Stack trace|የማይቀየር widget?;StatelessWidget;StatefulWidget;Controller|API ውጤት ብዙ ጊዜ?;JSON;PSD;EXE|Dart null ሊሆን የሚችል?;String?;String!;var#|Play Store ፎርማት?;AAB;EXE;IPA|ጊዜ የሚወስድ ሥራ?;async/await;const;enum|Package መመዝገቢያ?;pubspec.yaml;index.html;Dockerfile",
-"SSH port?;22;25;80|IP አውቶማቲክ የሚሰጥ?;DHCP;DNS;SMTP|አስተማማኝ protocol?;TCP;UDP;ICMP|Network የሚያገናኝ?;Router;Monitor;Keyboard|Private IP?;192.168.1.5;8.8.8.8;1.1.1.1|የተመሰጠረ web?;HTTPS;HTTP;FTP|ግንኙነት መፈተሻ?;ping;mkdir;chmod|Server ስህተት?;500;301;200",
-"የማታለል ኢሜይል?;Phishing;Caching;Routing|MFA ምንድነው?;ከአንድ በላይ ማረጋገጫ;ረጅም password ብቻ;Antivirus|ወደኋላ የማይመለስ?;Hashing;Encryption;Encoding|XSS የሚያስገባው?;Script;Cable;Disk|Least privilege?;አስፈላጊ ፈቃድ ብቻ;ሁሉም admin;ፈቃድ አለመኖር|Ransomware?;ዳታ ቆልፎ ገንዘብ ይጠይቃል;ኔት ያፈጥናል;Backup ያደርጋል|ሙከራ ከመጀመር በፊት?;የጽሑፍ ፈቃድ;VPN ብቻ;አዲስ ስልክ|Availability የሚጎዳ?;DDoS;Hashing;MFA",
-"Mean of 2,4,9?;5;4;9|Median of 1,3,100?;3;100;34.7|ሳንቲም 2 ጊዜ ሁለቱም head?;0.25;0.5;1|3x derivative?;3;x;3x|[2,0]·[4,5]?;8;13;0|ስርጭትን የሚለካ?;Standard deviation;Median;Mode|2×3 በ3×4 matrix ውጤት?;2×4;3×3;4×2|Probability ክልል?;0 እስከ 1;-1 እስከ 1;1 እስከ 10",
-"ቁጥር መተንበይ?;Regression;Clustering;PCA|ምድብ መተንበይ?;Classification;Regression line;Scaling|Test set አላማ?;አዲስ ዳታ ላይ መገምገም;ማሰልጠን;ማጽዳት|Recall?;TP/(TP+FN);TP/(TP+FP);TN/FP|Dimension መቀነሻ?;PCA;KNN;SVM|Random Forest?;ብዙ decision tree;አንድ neuron;SQL index|Data leakage?;Test መረጃ ወደ train መግባት;Disk መሙላት;Label ማጣት|Pandas ሰንጠረዥ?;DataFrame;Tensor graph;Widget",
-"ክብደት የሚያዘምን?;optimizer.step();model.eval();print()|Multiclass output?;Softmax;ReLU;Dropout|ምስል ለመለየት?;CNN;K-Means;B-tree|Dropout አላማ?;Overfitting መቀነስ;ዳታ ማብዛት;Loss መደበቅ|Transfer learning?;የሰለጠነ model መጠቀም;ዳታ መገልበጥ;GPU ማጥፋት|Hallucination?;የተፈጠረ የተሳሳተ መልስ;ቀርፋፋ መልስ;አጭር prompt|Agent ከchatbot የሚለየው?;Tool ይጠቀማል;ቀለም አለው;ኔት አይፈልግም|LLM የሚያነበው ክፍል?;Token;Pixel ብቻ;Packet",
-"Container ከምን ይነሳል?;Image;README;Branch|CI ምን ያደርጋል?;በራስ test;Password ይቀይራል;ዳታ ያጠፋል|Secret ማስቀመጫ?;Environment variable;GitHub code;CV|API docs በራሱ የሚያወጣ?;FastAPI;NumPy;Git|README ምን ይይዛል?;ዓላማ እና አሠራር;Password;Binary|Interview መልስ አወቃቀር?;ችግር፣ ተግባር፣ ውጤት;ዝምታ;የኮድ ቁጥር|Production ችግር ለማወቅ?;Logs;Fonts;Icons|Version መመለሻ?;Rollback;Reformat;Compile"
-].forEach((s,i)=>s.split("|").forEach(x=>P[i].q.push(x.split(";"))));
-const PJ=["የGitHub profile እና README","Expense tracker CLI","Contact book በhash map እና search","የትምህርት ቤት database (100k row)","የቤተ ክርስቲያን ወይም የንግድ website","የንባብ እና ፀሎት tracker app","የቤትህ network ካርታ እና ሪፖርት","የራስህ web app ደህንነት ሪፖርት","የእውነተኛ ዳታ statistics ሪፖርት","የተማሪ ውጤት ትንበያ model","አማርኛ RAG chatbot","Deploy የተደረገ AI service"];
-const CR=["ያለ ኮፒ ራሴ ሠራሁት","ያለ ስህተት ይሠራል፤ ፈትሼዋለሁ","GitHub ላይ README ጋር አለ","ለሌላ ሰው ማስረዳት እችላለሁ"];
-let pm=0;
-const ask=(q,i,c)=>box(`<p>${i+1}. ${esc(q[0])}</p>`+q.slice(1).map((o,j)=>[o,j]).sort(()=>Math.random()-.5).map(([o,j])=>`<button class="opt" data-q="${i}" data-c="${c}" data-ok="${j?0:1}" onclick="sel(this)">${esc(o)}</button>`).join(""));
-const projOk=i=>CR.every((_,j)=>S.chk["j"+i+"_"+j]);
-views[3]=()=>pm?`<h1>የአቅም መፈተሻ</h1><p>ከየ course 2 ጥያቄ። የማታውቀውን አትገምት፤ ባዶ ተወው።</p>`+P.flatMap((p,c)=>p.q.slice(-2).map(q=>[q,c])).map(([q,c],i)=>ask(q,i,c)).join("")+`<button class="p" onclick="place()">አቅጣጫ አሳይ</button> <button onclick="pm=0;draw()">ተመለስ</button><div id="res" role="status"></div>`:`<h1>Exam</h1><button onclick="pm=1;draw();scrollTo(0,0)">የአቅም መፈተሻ ጀምር</button><p>${pick()}</p><p class="m">ማለፊያ 80%። ምርጥ ውጤት: ${S.best[ph]??"—"}%</p><h2>${(S.best[ph]>=80&&projOk(ph))?"✅ Course ተረጋግጧል":"⏳ ገና አልተረጋገጠም (exam + project)"}</h2>`+P[ph].q.map((q,i)=>ask(q,i,ph)).join("")+`<button class="p" onclick="grade()">ውጤት አሳይ</button> <button onclick="draw()">እንደገና</button><h2 id="res" role="status"></h2><h2>Project: ${PJ[ph]}</h2>${box(CR.map((x,j)=>flag("j"+ph+"_"+j,x)).join(""))}`;
-const oldGrade=grade;
-grade=function(){oldGrade();if(document.querySelectorAll("[data-s]").length<P[ph].q.length)return;const r=Math.round(document.querySelectorAll('[data-s][data-ok="1"]').length*100/P[ph].q.length);$("res").textContent=r+"%: "+(r>=80?(projOk(ph)?"Course ተረጋግጧል። ወደ ቀጣዩ course ሂድ።":"Exam አልፈሃል። አሁን project ጨርስ።"):r>=50?"የተሳሳትካቸውን modules ከልስ፤ ከ2 ቀን በኋላ ድገም።":"ከModule 1 ጀምረህ እንደገና አጥና።")};
-function place(){const sc=P.map(()=>0);document.querySelectorAll('[data-s][data-ok="1"]').forEach(b=>sc[b.dataset.c]++);const f=sc.findIndex(x=>x<2);$("res").innerHTML=box(P.map((p,i)=>`<div class="row">${sc[i]==2?"✅":sc[i]?"🟡":"🔴"} ${p.n}: ${sc[i]}/2</div>`).join(""))+`<h2>${f<0?"ሁሉንም መልሰሃል። በprojects አረጋግጥ።":"ከዚህ ጀምር: "+P[f].n}</h2>`+(f<0?"":`<button class="p" onclick="ph=${f};pm=0;tab=2;draw();scrollTo(0,0)">ትምህርቱን ክፈት</button>`)}
 const Q=[
 "ፋይል ውስጥ ጽሑፍ የሚፈልግ?;grep;mkdir;cd|chmod ምን ይለውጣል?;Permissions;File name;IP|Branch የሚያዋህድ?;git merge;git init;git log|Remote ለውጥ የሚያመጣ?;git pull;git add;git status|የOS ምሳሌ?;Linux;HTML;Git|ኃይል ሲጠፋ RAM ያለ ዳታ?;ይጠፋል;ይቀመጣል;ወደ cloud ይሄዳል|rm ምን ያደርጋል?;ፋይል ይሰርዛል;ፋይል ይፈጥራል;ስም ያሳያል|Commit history ማሳያ?;git log;git push;git clone",
 "type(5/2)?;float;int;str|list(range(3))?;[0,1,2];[1,2,3];[0,1,2,3]|Immutable የሆነው?;tuple;list;dict|ዋጋ የሚመልስ?;return;print;break|የሌለ key d['a'] ሲጠራ?;KeyError;0;None|'3'+'4'?;'34';7;Error|ስህተት መያዣ?;try/except;if/for;def/class|Constructor?;__init__;__main__;__start__",
@@ -186,6 +150,282 @@ S.me=S.me||{};
 const attr=s=>esc(s).replace(/"/g,"&quot;");
 function photo(input){const f=input.files[0];if(!f)return;const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const c=document.createElement("canvas"),s=Math.min(img.width,img.height);c.width=c.height=200;c.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,200,200);S.me.photo=c.toDataURL("image/jpeg",.8);URL.revokeObjectURL(url);save();draw()};img.src=url}
 const home=views[0];
-views[0]=()=>`<div class="box"><div class="row">${S.me.photo?`<img src="${S.me.photo}" alt="ፎቶ" style="width:64px;height:64px;border-radius:50%">`:`<span style="font-size:40px">👤</span>`}<span><b>${esc(S.me.name)||"ስምህ"}</b><br><small>${esc(S.me.email)||"email"}</small></span></div><details ${S.me.name?"":"open"}><summary>Profile አስተካክል</summary><p><input placeholder="ሙሉ ስም" value="${attr(S.me.name)}" oninput="S.me.name=this.value;save()" style="width:100%;font:inherit;padding:8px"></p><p><input type="email" placeholder="Email" value="${attr(S.me.email)}" oninput="S.me.email=this.value;save()" style="width:100%;font:inherit;padding:8px"></p><p>ፎቶ: <input type="file" accept="image/*" onchange="photo(this)"></p><button class="p" onclick="draw()">አሳይ</button></details></div>`+home();
+views[0]=()=>`<div class="box"><div class="row">${S.me.photo?`<img src="${S.me.photo}" alt="ፎቶ" style="width:64px;height:64px;border-radius:50%">`:`<span style="font-size:40px">👤</span>`}<span><b>${esc(S.me.name)||"ስምህ"}</b><br><small>${esc(S.me.email)||"email"}</small></span></div><details ${S.me.photo?"":"open"}><summary>Profile አስተካክል</summary><p><input placeholder="ሙሉ ስም" value="${attr(S.me.name)}" oninput="S.me.name=this.value;save()" style="width:100%;font:inherit;padding:8px"></p><p><input type="email" placeholder="Email" value="${attr(S.me.email)}" oninput="S.me.email=this.value;save()" style="width:100%;font:inherit;padding:8px"></p><p>ፎቶ: <input type="file" accept="image/*" onchange="photo(this)"></p><button class="p" onclick="draw()">አሳይ</button></details></div>`+home();
+const OWNER={name:"Nahom Samuel",email:"nahosamuel.5081@gmail.com"};
+if(OWNER.name)S.me.name=OWNER.name;
+if(OWNER.email)S.me.email=OWNER.email;
+const FULL={0:String.raw`
+# 1. How a computer works
+A computer takes input, processes it, stores it and produces output. A keyboard or touchscreen gives input. The CPU processes. RAM and disks store. A screen or speaker shows output.
+
+CPU (Central Processing Unit): executes instructions one step at a time in a cycle: fetch the instruction, decode it, execute it. Modern CPUs have several cores, so they can work on several tasks at once.
+
+RAM (memory): very fast, temporary working space. Everything in RAM is lost when power goes off.
+
+Storage (SSD or HDD): slower but permanent. An SSD has no moving parts and is much faster than an HDD.
+
+Data units: 1 bit is 0 or 1. 8 bits make 1 byte. Then come KB, MB, GB and TB, each about a thousand times larger.
+
+Binary example: 1011 = 8 + 0 + 2 + 1 = 11.
+Text is stored as numbers too. Unicode gives every character a number, including Ethiopic letters, and UTF-8 is the common way to write those numbers as bytes.
+
+# 2. Operating systems
+The operating system (OS) sits between your programs and the hardware. The kernel is its core. It manages:
+- Processes: running programs, each with an ID (PID).
+- Memory: which process may use which part of RAM.
+- Files: names, folders and permissions.
+- Devices: disks, network cards, keyboards.
+Examples are Linux, Windows, macOS and Android. Android is built on the Linux kernel. Most web servers run Linux, which is why you learn it.
+
+# 3. The command line
+A terminal is the window. A shell (such as bash) is the program that reads your commands. A command has a name, options and arguments:
+    ls -l /home
+Here ls is the command, -l is an option and /home is the argument.
+
+To practise, use Ubuntu under WSL on Windows, Termux on Android, or any Linux machine.
+
+## Paths
+/ is the root of the file system. ~ is your home folder. . is the current folder and .. is the parent folder. An absolute path starts with / and a relative path starts from where you are.
+
+## Moving and looking
+    pwd             # where am I?
+    ls -a           # list, including hidden files
+    cd projects     # enter a folder
+    cd ..           # go up one level
+    cd ~            # go home
+
+## Creating, copying, removing
+    mkdir app                 # new folder
+    mkdir -p app/src/tests    # nested folders
+    touch notes.txt           # empty file
+    cp notes.txt backup.txt   # copy
+    mv backup.txt old.txt     # rename or move
+    rm old.txt                # delete a file
+    rm -r app                 # delete a folder and its contents
+Warning: rm does not use a recycle bin. Run pwd and ls before deleting.
+
+## Reading and searching
+    cat notes.txt             # print a file
+    less big.log              # page through, q to quit
+    head -n 5 big.log         # first 5 lines
+    tail -n 5 big.log         # last 5 lines
+    grep -i error big.log     # lines containing error, any case
+    grep -rn TODO .           # search all files, show line numbers
+    find . -name "*.py"       # find files by name
+    man ls                    # manual for a command
+
+## Pipes and redirection
+A pipe | sends the output of one command into the next. > writes output to a file and replaces it. >> adds to the end.
+    echo "hello" > a.txt
+    echo "again" >> a.txt
+    cat a.txt | wc -l                  # prints 2
+    grep error big.log | sort | uniq -c
+
+# 4. Permissions
+Every file has an owner, a group and everyone else. Each may read (r = 4), write (w = 2) and execute (x = 1). Add the numbers.
+    -rwxr-xr--  means owner 7, group 5, others 4
+    chmod 754 script.sh
+    chmod +x script.sh     # make it runnable
+sudo runs one command as the administrator. Use it only when you understand the command. Never use chmod 777 to make a problem go away, because it lets everyone change the file.
+
+# 5. Processes and packages
+    ps aux            # running processes
+    top               # live view, q to quit
+    kill 1234         # ask process 1234 to stop
+Ctrl+C stops the program in your terminal.
+On Ubuntu, install software with:
+    sudo apt update
+    sudo apt install git
+
+# 6. A first script
+Put this in hello.sh:
+    #!/bin/bash
+    name="$1"
+    if [ -z "$name" ]; then
+      name="friend"
+    fi
+    for i in 1 2 3; do
+      echo "$i: hello $name"
+    done
+Run it with: chmod +x hello.sh, then ./hello.sh Sara
+$1 is the first argument. -z checks for an empty value. Do not put spaces around = when setting a variable.
+
+# 7. Git
+Git records the history of a project. GitHub is a website that hosts Git repositories.
+Three areas: the working folder (your edits), the staging area (what goes into the next commit) and the repository (saved commits).
+
+Set up once:
+    git config --global user.name "Your Name"
+    git config --global user.email "you@example.com"
+
+Daily work:
+    git init                    # start a repository
+    git status                  # what changed?
+    git add README.md           # stage one file
+    git commit -m "Add README"  # save a snapshot
+    git log --oneline           # history
+    git diff                    # unstaged changes
+Write commit messages that say what the change does. Commit small, complete steps.
+
+## Branches
+A branch lets you try something without disturbing main.
+    git switch -c feature/login
+    # edit, add, commit
+    git switch main
+    git merge feature/login
+A merge conflict happens when two branches change the same lines. Open the file, keep the correct text, delete the markers, then add and commit.
+
+## Working with GitHub
+    git clone URL
+    git pull          # bring remote changes
+    git push          # send your commits
+A pull request asks others to review a branch before it is merged.
+
+## Undoing safely
+    git restore file.txt          # discard unstaged edits
+    git restore --staged file.txt # unstage
+    git revert COMMIT             # new commit that undoes an old one
+
+## Secrets
+List private files in .gitignore before the first commit, for example .env. If a password or key was ever pushed, change it at once; deleting the file is not enough, because history keeps it.
+
+# 8. Exercises
+1. Convert 11010 to decimal.
+2. Create project/docs and project/src with one command.
+3. Count the lines containing "error" in a log file.
+4. What does chmod 640 allow?
+5. Make a repository, commit twice, create a branch, merge it.
+6. Change the script to count from 1 to 5.
+
+# 9. Answers
+1. 26.
+2. mkdir -p project/docs project/src
+3. grep -c error app.log
+4. Owner reads and writes, group reads, others nothing.
+5. git init, add, commit, switch -c, commit, switch main, merge.
+6. for i in 1 2 3 4 5; do
+`};
+const page=views[2];
+views[2]=()=>{if(!FULL[ph])return page();const out=[];let code=[];const flush=()=>{if(code.length)out.push('<pre style="overflow-x:auto;background:var(--e);padding:10px;border-radius:8px">'+esc(code.join("\n"))+'</pre>');code=[]};FULL[ph].split("\n").forEach(l=>{if(l.startsWith("    ")){code.push(l.slice(4));return}flush();if(l.startsWith("## "))out.push("<h3>"+esc(l.slice(3))+"</h3>");else if(l.startsWith("# "))out.push("<h2>"+esc(l.slice(2))+"</h2>");else if(l)out.push("<p>"+esc(l)+"</p>")});flush();return page().replace("<h2>Handout</h2>",()=>'<h2>Full handout (English)</h2><div class="box" lang="en">'+out.join("")+"</div><h2>Handout</h2>")};
+FULL[1]=String.raw`
+# 1. Values, variables and types
+A program is a list of instructions. Python runs them from top to bottom. A variable is a name that refers to a value.
+    age = 20            # int
+    price = 9.5         # float
+    name = "Sara"       # str
+    active = True       # bool
+    print(type(price))  # <class 'float'>
+input() always returns text, so convert it before doing arithmetic.
+    n = int(input("Number: "))
+    print(f"Double is {n * 2}")
+
+Arithmetic: + - * / // (floor division) % (remainder) ** (power). 7 / 2 is 3.5, 7 // 2 is 3 and 7 % 2 is 1.
+
+# 2. Decisions
+Indentation shows which lines belong together.
+    if mark >= 90:
+        grade = "A"
+    elif mark >= 50:
+        grade = "Pass"
+    else:
+        grade = "Fail"
+Compare with == != < > <= >= and join conditions with and, or, not. A single = assigns; == compares.
+
+# 3. Loops
+Use for to visit items and while to repeat as long as a condition holds.
+    for i in range(1, 6):
+        print(i)          # 1 to 5
+    total = 0
+    while total < 10:
+        total += 3        # ends at 12
+break leaves a loop. continue jumps to the next round. A while loop whose condition never becomes false runs forever.
+
+# 4. Functions
+A function gives a name to a job so you can reuse and test it.
+    def average(marks):
+        if not marks:
+            return 0
+        return sum(marks) / len(marks)
+Parameters receive values. return sends a result back; print only shows it. Variables made inside a function are local to it.
+
+# 5. Collections
+    nums = [3, 1, 2]           # list: ordered, changeable
+    point = (4, 5)             # tuple: cannot change
+    user = {"name": "Abel"}    # dict: key to value
+    tags = {"ai", "ai", "db"}  # set: no duplicates
+    nums.append(9)
+    nums.sort()                # [1, 2, 3, 9]
+    print(nums[0], nums[-1])   # 1 9
+    print(user.get("age", 0))  # 0
+    squares = [x * x for x in nums if x > 1]
+
+# 6. Strings
+    s = "  Hello World  "
+    s.strip().lower()          # 'hello world'
+    "a,b,c".split(",")        # ['a', 'b', 'c']
+    "-".join(["a", "b"])      # 'a-b'
+Strings cannot be changed in place; these methods return new ones.
+
+# 7. Errors and files
+    try:
+        with open("marks.txt", encoding="utf-8") as f:
+            marks = [int(line) for line in f]
+    except FileNotFoundError:
+        marks = []
+    except ValueError:
+        print("A line is not a number")
+        marks = []
+with closes the file for you. Catch only the errors you expect. Read a traceback from the last line upward.
+
+# 8. Classes
+A class describes data and the actions on it. An object is one instance.
+    class Student:
+        def __init__(self, name):
+            self.name = name
+            self.marks = []
+
+        def add(self, mark):
+            self.marks.append(mark)
+
+    s = Student("Sara")
+    s.add(90)
+__init__ runs when the object is created. self is the object itself.
+
+# 9. Modules, environments and tests
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install requests
+A virtual environment keeps each project's packages apart. A test states what you expect.
+    assert average([2, 4]) == 3
+    assert average([]) == 0
+
+# 10. Exercises
+1. Print the even numbers from 1 to 20.
+2. Count how often each word appears in a sentence.
+3. Write a function that returns the largest item without max().
+4. Build a to-do program that saves tasks to a file.
+
+# 11. Answers to 1 to 3
+    for i in range(2, 21, 2):
+        print(i)
+
+    counts = {}
+    for w in text.split():
+        counts[w] = counts.get(w, 0) + 1
+
+    def largest(items):
+        best = items[0]
+        for x in items:
+            if x > best:
+                best = x
+        return best
+`;
+const BOOKS="git-scm.com/book linuxcommand.org/tlcl.php|greenteapress.com/wp/think-python-3rd-edition automatetheboringstuff.com|opendatastructures.org|use-the-index-luke.com postgresql.org/docs/current/tutorial.html|eloquentjavascript.net developer.mozilla.org/en-US/docs/Learn_web_development|dart.dev/language docs.flutter.dev|book.systemsapproach.org|owasp.org/www-project-web-security-testing-guide|mml-book.github.io openintro.org/book/os|statlearning.com|d2l.ai udlbook.github.io/udlbook|madewithml.com fastapi.tiangolo.com/tutorial".split("|");
+const withFull=views[2];
+views[2]=()=>withFull()+`<h2>Full books (free, English)</h2>${box(BOOKS[ph].split(" ").map(u=>`<div class="row"><a href="https://${u}" target="_blank" rel="noopener">${u}</a></div>`).join(""))}`;
+const OW=`<p>The OWASP Top 10:2025 is the current list of the most critical web application risks.</p><p><b>A01 Broken Access Control:</b> users do things they are not allowed to. Check permission on the server for every request and deny by default.<br><b>A02 Security Misconfiguration:</b> remove default passwords and unused features.<br><b>A03 Software Supply Chain Failures:</b> pin and update your dependencies.<br><b>A04 Cryptographic Failures:</b> protect data in transit and at rest.<br><b>A05 Injection:</b> use parameterized queries.<br><b>A06 Insecure Design:</b> think about threats before coding.<br><b>A07 Authentication Failures:</b> use MFA and safe sessions.<br><b>A08 Software or Data Integrity Failures:</b> verify updates and data you trust.<br><b>A09 Logging and Alerting Failures:</b> log security events and act on alerts.<br><b>A10 Mishandling of Exceptional Conditions:</b> handle errors so that the app fails safely.</p><p><a href="https://owasp.org/Top10/2025/fa/" target="_blank" rel="noopener">Source: OWASP</a></p>`;
+const NET={1:`<p>As of 31 December 2026 the newest stable line is Python 3.15 (3.15.3, released 8 December 2026). 3.14 is still maintained. Python 3.10 has reached its end of support, so do not start new projects on it.</p><p>Check your version with <code>python --version</code>. Use a virtual environment for each project, and check that your libraries support 3.15 before you upgrade.</p><p><a href="https://blog.python.org/2026/12/python-3153-31411" target="_blank" rel="noopener">Source: Python blog</a></p>`,4:OW,7:OW};
+const withBooks=views[2];
+views[2]=()=>withBooks()+(NET[ph]?`<h2>Notes from the internet (31 Dec 2026)</h2><div class="box" lang="en">${NET[ph]}</div>`:"");
 draw();
 </script></body></html>
